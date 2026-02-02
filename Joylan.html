@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Avena 💜</title>
+
+<!-- Aesthetic Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #f7d6ff, #ffe1ec);
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .box {
+        background: white;
+        padding: 65px;
+        border-radius: 36px;
+        text-align: center;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+        animation: pop 0.8s ease;
+        max-width: 520px;
+        width: 95%;
+    }
+
+    h1 {
+        color: #c9184a;
+        margin-bottom: 25px;
+        font-size: 3em;   /* ~3x bigger */
+        font-weight: 600;
+    }
+
+    p {
+        color: #555;
+        font-size: 1.6em; /* ~3x bigger */
+        line-height: 1.8;
+    }
+
+    button {
+        margin: 20px;
+        padding: 18px 44px;
+        border: none;
+        border-radius: 45px;
+        font-size: 1.4em;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .yes { background: #ff4d6d; color: white; }
+    .no { background: #f1f1f1; }
+
+    .yes:hover { transform: scale(1.1); background:#ff2f5d; }
+    .no:hover { transform: translateX(35px); }
+
+    .heart {
+        position: absolute;
+        bottom: -60px;
+        font-size: 42px;
+        animation: float 5s linear infinite;
+        opacity: 0.95;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0); }
+        to { transform: translateY(-120vh); }
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.85); opacity:0; }
+        to { transform: scale(1); opacity:1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+    <h1>Avena 💜</h1>
+    <p>Will you be my Valentine’s, beboo?? 🥹💗</p>
+    <button class="yes" onclick="yesClicked()">YES 💖</button>
+    <button class="no" onclick="noClicked()">NO 😢</button>
+</div>
+
+<!-- Hidden YouTube Player -->
+<iframe id="loveSong"
+    width="0"
+    height="0"
+    src=""
+    frameborder="0"
+    allow="autoplay"
+    allowfullscreen>
+</iframe>
+
+<script>
+let content = document.getElementById("content");
+
+/* NO BUTTON */
+function noClicked(){
+    content.innerHTML = `
+        <h1>Oops 😭💔</h1>
+        <p>Will you be my Valentine’s, beboo?? 💕</p>
+        <button class="yes" onclick="yesClicked()">YES 💖</button>
+        <button class="no" onclick="noClicked()">NO 😢</button>
+    `;
+}
+
+/* YES BUTTON */
+function yesClicked(){
+    content.innerHTML = `
+        <h1>Hehehe 💗</h1>
+        <p>Lock kiya jaye? 😏🔒</p>
+        <button class="yes" onclick="finalYes()">Hanji 💖</button>
+        <button class="yes" onclick="finalYes()">Hannnnjiiii 💕</button>
+    `;
+}
+
+/* FINAL YES */
+function finalYes(){
+
+    // Play "My Only One" from special lyric & loop 🎶
+    document.getElementById("loveSong").src =
+    "https://www.youtube.com/embed/1QfK7a6ZK4Q?autoplay=1&start=52&loop=1&playlist=1QfK7a6ZK4Q";
+
+    startManyHearts();
+
+    content.innerHTML = `
+        <h1>Happy Valentine’s Day Baby 💗</h1>
+        <p>
+            You are the best thing that ever happened to me.<br>
+            You make me smile every single day, effortlessly.<br><br>
+
+            My partner, my friend, my comfort, my everything — all in one.<br>
+            With you, life feels warmer, lighter, and happier.<br><br>
+
+            Thank you for being you, for loving me,
+            and for making my world so beautiful.<br><br>
+
+            I love you more than words can ever say 💗😘
+        </p>
+    `;
+}
+
+/* MANY PINK & RED HEARTS 💗❤️ */
+function startManyHearts(){
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = Math.random() > 0.5 ? "💗" : "❤️";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.animationDuration = (3 + Math.random()*3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),7000);
+    }, 180); // more hearts, more love
+}
+</script>
+
+</body>
+</html>
